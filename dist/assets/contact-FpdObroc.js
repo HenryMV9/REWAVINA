@@ -1,0 +1,1 @@
+import"./common-DtiZquo4.js";const e=document.getElementById("contactForm");e&&o();function o(){const t=e.querySelector(".form-submit");document.getElementById("formNotice");const m=document.getElementById("formUnavailable"),[c,a,s,u]=["name","email","subject","message"].map(n=>document.getElementById(n));{m.hidden=!1,t.disabled=!0;return}}

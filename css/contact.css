@@ -4,19 +4,6 @@
 
 
 /* =========================================================
-   ACTIVE NAVIGATION
-========================================================= */
-
-.desktop-nav .active-page {
-    color: var(--pink-bright);
-}
-
-.desktop-nav .active-page::after {
-    width: 100%;
-}
-
-
-/* =========================================================
    CONTACT HERO
 ========================================================= */
 
@@ -262,7 +249,7 @@
     border:
         1px solid rgba(100, 19, 127, 0.1);
 
-    border-radius: 9px;
+    border-radius: var(--radius);
 
     overflow: hidden;
 
@@ -337,7 +324,7 @@
 .contact-info-text small {
     color: var(--text-muted);
 
-    font-size: 11px;
+    font-size: 12px;
 
     line-height: 1.55;
 }
@@ -523,7 +510,7 @@
     border:
         1px solid rgba(100, 19, 127, 0.1);
 
-    border-radius: 10px;
+    border-radius: var(--radius);
 
     box-shadow:
         0 25px 60px rgba(54, 7, 69, 0.08);
@@ -575,7 +562,7 @@
 
     outline: none;
 
-    border-radius: 6px;
+    border-radius: var(--radius-small);
 
     background:
         #fcfafd;
@@ -646,12 +633,63 @@
         0 14px 32px rgba(236, 25, 140, 0.3);
 }
 
-.form-notice {
-    min-height: 18px;
+.form-submit:disabled {
+    transform: none;
+
+    box-shadow: none;
+}
+
+.contact-form .field-error {
+    color: #b90c76;
+
+    font-size: 12px;
+}
+
+.form-group [aria-invalid="true"] {
+    border-color: var(--pink);
+}
+
+.form-unavailable,
+.form-notice:not(:empty) {
+    padding: 14px 17px;
 
     color: var(--purple);
 
-    font-size: 12px;
+    background:
+        rgba(100, 19, 127, 0.06);
+
+    border:
+        1px solid rgba(100, 19, 127, 0.12);
+
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.form-unavailable a {
+    font-weight: 700;
+
+    text-decoration: underline;
+
+    white-space: nowrap;
+}
+
+/* Take up no space until there is something to say */
+
+.form-notice:empty {
+    margin-top: -19px;
+}
+
+.form-notice[data-type="error"]:not(:empty) {
+    color: #b90c76;
+
+    background:
+        rgba(236, 25, 140, 0.06);
+
+    border-color:
+        rgba(236, 25, 140, 0.25);
 }
 
 
@@ -728,7 +766,7 @@
 
     overflow: hidden;
 
-    border-radius: 10px;
+    border-radius: var(--radius);
 
     background:
         #eee;
@@ -769,7 +807,7 @@
     border:
         1px solid rgba(100, 19, 127, 0.1);
 
-    border-radius: 8px;
+    border-radius: var(--radius-small);
 
     box-shadow:
         0 12px 35px rgba(20, 4, 26, 0.15);
@@ -826,7 +864,7 @@
 
     color: var(--text-muted);
 
-    font-size: 11px;
+    font-size: 12px;
 
     line-height: 1.55;
 }
@@ -914,6 +952,15 @@
         padding-top: 70px;
     }
 
+    .contact-hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(20, 3, 29, 0.9) 0%,
+                rgba(45, 5, 54, 0.66) 100%
+            );
+    }
+
     .contact-hero-content h1 {
         font-size: 52px;
     }
@@ -964,6 +1011,15 @@
 
     .form-row {
         grid-template-columns: 1fr;
+
+        gap: 19px;
+    }
+
+    /* 16px stops iPhones zooming in when a field is tapped */
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
     }
 
 

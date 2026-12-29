@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
         rel="stylesheet"
     >
 
@@ -30,15 +30,30 @@
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
     >
 
     <!-- Main CSS -->
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="./assets/favicon-C3vvGLlv.png">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon-D4NXaEeH.png">
+
+    <!-- Link previews. These need full addresses: update the
+         domain here if the website moves to its own domain. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="REWAVINA">
+    <meta property="og:title" content="REWAVINA | Resettlement For Women Affected by Violence in Africa">
+    <meta property="og:description" content="REWAVINA - Resettlement For Women Affected by Violence in Africa.">
+    <meta property="og:url" content="https://rewavina.bolt.host/">
+    <meta property="og:image" content="https://rewavina.bolt.host/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-  <script type="module" crossorigin src="./assets/main-CJBiiRpM.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/style-Dh-sBVLH.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-B7EpsCVM.css">
+    <meta name="twitter:image" content="https://rewavina.bolt.host/og-image.jpg">
+  <script type="module" crossorigin src="./assets/main-CUt9JWTq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/common-DtiZquo4.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-BBHAVKXf.css">
 </head>
 
 <body>
@@ -56,8 +71,10 @@
 
                 <div class="brand-logo">
                     <img
-                        src="./assets/LOGO-v7lwQXeE.png"
+                        src="./assets/logo-small-CBm-3GQe.png"
                         alt="REWAVINA logo"
+                        width="160"
+                        height="160"
                     >
                 </div>
 
@@ -86,7 +103,7 @@
 
                 <a href="#donate" class="nav-donate">
                     Donate
-                    <i class="fa-solid fa-arrow-right"></i>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
 
             </nav>
@@ -94,9 +111,11 @@
 
             <!-- Mobile Menu Button -->
             <button
+                type="button"
                 class="mobile-menu-toggle"
                 id="mobileMenuToggle"
                 aria-label="Open menu"
+                aria-controls="mobileMenu"
                 aria-expanded="false"
             >
                 <span></span>
@@ -119,7 +138,7 @@
          MOBILE NAVIGATION
     ====================================================== -->
 
-    <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
 
         <a href="about.html">About</a>
 
@@ -127,10 +146,10 @@
 
         <a href="#donate" class="mobile-donate">
             Donate
-            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
         </a>
 
-    </div>
+    </nav>
 
 
     <main>
@@ -200,7 +219,7 @@
 
                     <a href="#about" class="btn btn-primary">
                         Learn More
-                        <i class="fa-solid fa-arrow-right"></i>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
 
                     <a href="#donate" class="btn btn-outline">
@@ -216,29 +235,33 @@
             <div class="hero-controls">
 
                 <button
+                    type="button"
                     id="prevSlide"
                     class="slide-arrow"
                     aria-label="Previous image"
                 >
-                    <i class="fa-solid fa-arrow-left"></i>
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                 </button>
 
 
                 <div class="slide-dots">
 
                     <button
+                        type="button"
                         class="slide-dot active"
                         data-slide="0"
                         aria-label="Go to slide 1"
                     ></button>
 
                     <button
+                        type="button"
                         class="slide-dot"
                         data-slide="1"
                         aria-label="Go to slide 2"
                     ></button>
 
                     <button
+                        type="button"
                         class="slide-dot"
                         data-slide="2"
                         aria-label="Go to slide 3"
@@ -248,11 +271,12 @@
 
 
                 <button
+                    type="button"
                     id="nextSlide"
                     class="slide-arrow"
                     aria-label="Next image"
                 >
-                    <i class="fa-solid fa-arrow-right"></i>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
 
             </div>
@@ -361,7 +385,7 @@
                     <article class="gallery-item">
 
                         <img
-                            src="./assets/Background1-C1JTHmGf.jpeg"
+                            src="./assets/Background3-Bx7WolH1.jpeg"
                             alt="REWAVINA community gardening activity"
                             loading="lazy"
                         >
@@ -383,7 +407,7 @@
                     <article class="gallery-item">
 
                         <img
-                            src="./assets/Background3-Bx7WolH1.jpeg"
+                            src="./assets/Background1-C1JTHmGf.jpeg"
                             alt="REWAVINA community outreach"
                             loading="lazy"
                         >
@@ -460,146 +484,216 @@
                     </p>
 
 
-                    <!-- Suggested Donation Amounts -->
-  <!-- =================================================
-     DONATION AMOUNT OPTIONS
-================================================== -->
+                    <!-- =============================================
+                         DONATION FORM
+                         Opens Paystack's secure checkout.
+                         Logic: js/donation.js  Settings: js/config.js
+                    ============================================== -->
 
-                <div class="donation-options">
-
-                    <button
-                        type="button"
-                        class="amount-btn active"
-                        data-amount="5000"
+                    <form
+                        class="donation-form"
+                        id="donationForm"
+                        novalidate
                     >
-                        ₦5,000
-                    </button>
 
-                    <button
-                        type="button"
-                        class="amount-btn"
-                        data-amount="10000"
-                    >
-                        ₦10,000
-                    </button>
-
-                    <button
-                        type="button"
-                        class="amount-btn"
-                        data-amount="25000"
-                    >
-                        ₦25,000
-                    </button>
-
-                    <button
-                        type="button"
-                        class="amount-btn"
-                        data-amount="50000"
-                    >
-                        ₦50,000
-                    </button>
-
-                    <button
-                        type="button"
-                        class="amount-btn"
-                        data-amount="100000"
-                    >
-                        ₦100,000
-                    </button>
-
-                </div>
-
-
-                <!-- =================================================
-                    CUSTOM DONATION AMOUNT
-                ================================================== -->
-
-                <div class="custom-donation">
-
-                    <label for="customAmount">
-                        Or enter your own amount
-                    </label>
-
-                    <div class="custom-input-wrapper">
-
-                        <span class="currency-symbol">
-                            ₦
-                        </span>
-
-                        <input
-                            type="number"
-                            id="customAmount"
-                            name="customAmount"
-                            placeholder="Enter amount"
-                            min="100"
-                            step="100"
-                            inputmode="numeric"
-                            autocomplete="off"
+                        <!-- Suggested Donation Amounts -->
+                        <div
+                            class="donation-options"
+                            role="group"
+                            aria-label="Choose a donation amount"
                         >
 
-                    </div>
+                            <button
+                                type="button"
+                                class="amount-btn active"
+                                data-amount="5000"
+                            >
+                                ₦5,000
+                            </button>
 
-                    <small>
-                        Minimum donation: ₦100
-                    </small>
+                            <button
+                                type="button"
+                                class="amount-btn"
+                                data-amount="10000"
+                            >
+                                ₦10,000
+                            </button>
 
-                </div>
+                            <button
+                                type="button"
+                                class="amount-btn"
+                                data-amount="25000"
+                            >
+                                ₦25,000
+                            </button>
 
+                            <button
+                                type="button"
+                                class="amount-btn"
+                                data-amount="50000"
+                            >
+                                ₦50,000
+                            </button>
 
-                <!-- =================================================
-                    SELECTED DONATION
-                ================================================== -->
+                            <button
+                                type="button"
+                                class="amount-btn"
+                                data-amount="100000"
+                            >
+                                ₦100,000
+                            </button>
 
-                <div class="selected-amount">
-
-                    Selected donation:
-
-                    <strong id="selectedAmount">
-                        ₦5,000
-                    </strong>
-
-                </div>
-
-                    <!--
-                    =====================================================
-                    PAYSTACK PAYMENT INTEGRATION GOES HERE
-
-                    Later, connect the donate button to Paystack.
-
-                    Example requirements:
-                    1. Add your Paystack PUBLIC KEY.
-                    2. Initialize Paystack Inline JS.
-                    3. Pass the selected donation amount.
-                    4. Add donor email/name fields.
-                    5. Handle successful/failed payment callbacks.
-
-                    IMPORTANT:
-                    Never place a Paystack SECRET KEY in frontend JavaScript.
-                    The SECRET KEY belongs on your secure backend/server.
-                    =====================================================
-                    -->
-
-
-                    <!-- Donate Button -->
-                    <button
-                        class="btn btn-donate"
-                        id="donateButton"
-                    >
-                        Donate Now
-                        <i class="fa-solid fa-heart"></i>
-                    </button>
+                        </div>
 
 
-                    <small class="donation-note">
-                        Secure online donations will be enabled through
-                        Paystack.
-                    </small>
+                        <!-- Custom Donation Amount -->
+                        <div class="custom-donation">
+
+                            <label for="customAmount">
+                                Or enter your own amount
+                            </label>
+
+                            <div class="custom-input-wrapper">
+
+                                <span class="currency-symbol">
+                                    ₦
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="customAmount"
+                                    name="customAmount"
+                                    placeholder="Enter amount"
+                                    min="100"
+                                    step="1"
+                                    inputmode="numeric"
+                                    autocomplete="off"
+                                    aria-describedby="customAmountHint customAmountError"
+                                >
+
+                            </div>
+
+                            <small id="customAmountHint">
+                                Minimum donation: ₦100
+                            </small>
+
+                            <small
+                                class="field-error"
+                                id="customAmountError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- Donor Details -->
+                        <div class="custom-donation">
+
+                            <label for="donorName">
+                                Full name
+                            </label>
+
+                            <div class="custom-input-wrapper">
+
+                                <input
+                                    type="text"
+                                    id="donorName"
+                                    name="donorName"
+                                    placeholder="Your full name"
+                                    maxlength="100"
+                                    autocomplete="name"
+                                    aria-describedby="donorNameError"
+                                    required
+                                >
+
+                            </div>
+
+                            <small
+                                class="field-error"
+                                id="donorNameError"
+                            ></small>
+
+                        </div>
+
+                        <div class="custom-donation">
+
+                            <label for="donorEmail">
+                                Email address
+                            </label>
+
+                            <div class="custom-input-wrapper">
+
+                                <input
+                                    type="email"
+                                    id="donorEmail"
+                                    name="donorEmail"
+                                    placeholder="you@example.com"
+                                    maxlength="254"
+                                    autocomplete="email"
+                                    aria-describedby="donorEmailHint donorEmailError"
+                                    required
+                                >
+
+                            </div>
+
+                            <small id="donorEmailHint">
+                                Used by Paystack to process your donation
+                            </small>
+
+                            <small
+                                class="field-error"
+                                id="donorEmailError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- Selected Donation -->
+                        <div class="selected-amount" aria-live="polite">
+
+                            Selected donation:
+
+                            <strong id="selectedAmount">
+                                ₦5,000
+                            </strong>
+
+                        </div>
+
+
+                        <!-- Donate Button -->
+                        <button
+                            type="submit"
+                            class="btn btn-donate"
+                            id="donateButton"
+                        >
+                            Donate Now
+                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                        </button>
+
+
+                        <!-- Payment result -->
+                        <p
+                            class="donation-status"
+                            id="donationStatus"
+                            role="status"
+                            tabindex="-1"
+                        ></p>
+
+
+                        <small class="donation-note">
+                            Payments are processed securely by Paystack.
+                            REWAVINA never sees your card details.
+                        </small>
+
+                    </form>
 
                 </div>
 
             </div>
 
         </section>
+
+
+    </main>
 
 
         <!-- =================================================
@@ -618,8 +712,10 @@
                         <div class="footer-logo">
 
                             <img
-                                src="./assets/LOGO-v7lwQXeE.png"
+                                src="./assets/logo-small-CBm-3GQe.png"
                                 alt="REWAVINA logo"
+                                width="160"
+                                height="160"
                             >
 
                             <span>REWAVINA</span>
@@ -640,11 +736,15 @@
 
                         <h4>Navigation</h4>
 
-                        <a href="#about">
+                        <a href="#home">
+                            Home
+                        </a>
+
+                        <a href="about.html">
                             About
                         </a>
 
-                        <a href="#contact">
+                        <a href="contact.html">
                             Contact
                         </a>
 
@@ -661,13 +761,13 @@
                         <h4>Our Address</h4>
 
                         <p>
-                            <i class="fa-solid fa-location-dot"></i>
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
 
                             <span>
                                 Suite 12 and 13,<br>
                                 Purple Stone Plaza,<br>
                                 Apo Resettlement,<br>
-                                Abuja, F C T.
+                                Abuja, FCT.
                             </span>
                         </p>
 
@@ -682,31 +782,43 @@
                         <div class="social-icons">
 
                             <a
-                                href="#"
+                                data-social="facebook"
+                                role="link"
+                                aria-disabled="true"
                                 aria-label="Facebook"
+                                title="Facebook page coming soon"
                             >
-                                <i class="fa-brands fa-facebook-f"></i>
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                             </a>
 
                             <a
-                                href="#"
+                                data-social="instagram"
+                                role="link"
+                                aria-disabled="true"
                                 aria-label="Instagram"
+                                title="Instagram page coming soon"
                             >
-                                <i class="fa-brands fa-instagram"></i>
+                                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                             </a>
 
                             <a
-                                href="#"
+                                data-social="linkedin"
+                                role="link"
+                                aria-disabled="true"
                                 aria-label="LinkedIn"
+                                title="LinkedIn page coming soon"
                             >
-                                <i class="fa-brands fa-linkedin-in"></i>
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                             </a>
 
                             <a
-                                href="#"
+                                data-social="x"
+                                role="link"
+                                aria-disabled="true"
                                 aria-label="X"
+                                title="X page coming soon"
                             >
-                                <i class="fa-brands fa-x-twitter"></i>
+                                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
                             </a>
 
                         </div>
@@ -735,8 +847,6 @@
             </div>
 
         </footer>
-
-    </main>
 
 
     <!-- Main JavaScript -->
