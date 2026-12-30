@@ -8,19 +8,6 @@
 
 
 /* =========================================================
-   ACTIVE NAVIGATION
-========================================================= */
-
-.desktop-nav .active-page {
-    color: var(--pink-bright);
-}
-
-.desktop-nav .active-page::after {
-    width: 100%;
-}
-
-
-/* =========================================================
    ABOUT BANNER
 ========================================================= */
 
@@ -351,7 +338,7 @@
 
     background: white;
 
-    border-radius: 8px;
+    border-radius: var(--radius-small);
 
     box-shadow:
         0 12px 35px rgba(40, 5, 50, 0.12);
@@ -472,7 +459,7 @@
 .founder-block {
     padding: 27px 29px;
 
-    border-radius: 8px;
+    border-radius: var(--radius-small);
 
     background:
         linear-gradient(
@@ -543,7 +530,7 @@
 
     text-align: center;
 
-    border-radius: 10px;
+    border-radius: var(--radius);
 
     overflow: hidden;
 
@@ -721,7 +708,7 @@
     border:
         1px solid rgba(100, 19, 127, 0.1);
 
-    border-radius: 9px;
+    border-radius: var(--radius);
 
     transition: var(--ease);
 }
@@ -827,7 +814,7 @@
     border:
         1px solid rgba(100, 19, 127, 0.09);
 
-    border-radius: 9px;
+    border-radius: var(--radius);
 
     transition: var(--ease);
 }
@@ -985,6 +972,16 @@
    TABLET
 ========================================================= */
 
+@media (min-width: 1101px) {
+
+    /* Centre the last program when it sits alone in its row */
+
+    .program-card:last-child:nth-child(3n + 1) {
+        grid-column: 2;
+    }
+}
+
+
 @media (max-width: 1100px) {
 
     .about-intro-grid {
@@ -993,11 +990,17 @@
 
     .aims-grid {
         grid-template-columns:
-            repeat(3, 1fr);
+            repeat(6, 1fr);
     }
 
-    .aim-card:last-child {
-        grid-column: 2;
+    /* Three cards, then the last two centred beneath them */
+
+    .aim-card {
+        grid-column: span 2;
+    }
+
+    .aim-card:nth-child(4) {
+        grid-column: 2 / span 2;
     }
 
     .programs-grid {
@@ -1097,12 +1100,17 @@
         margin-top: 40px;
     }
 
-    .aim-card {
+    .aim-card,
+    .aim-card:nth-child(4) {
+        grid-column: auto;
+
         min-height: 285px;
     }
 
     .aim-card:last-child {
-        grid-column: auto;
+        grid-column: 1 / -1;
+
+        min-height: auto;
     }
 
 
@@ -1170,8 +1178,13 @@
         grid-template-columns: 1fr;
     }
 
-    .aim-card {
+    .aim-card,
+    .aim-card:nth-child(4) {
         min-height: auto;
+    }
+
+    .aim-card:last-child {
+        grid-column: auto;
     }
 
     .about-cta-inner h2 {

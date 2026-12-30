@@ -2,120 +2,131 @@
    REWAVINA — CONTACT PAGE JAVASCRIPT
 ========================================================= */
 
+import "./common.js";
 
-/* =========================================================
-   MOBILE NAVIGATION
-========================================================= */
+import { CONTACT_FORM_ENDPOINT } from "./config.js";
 
-const mobileMenuToggle =
-    document.getElementById("mobileMenuToggle");
-
-const mobileMenu =
-    document.getElementById("mobileMenu");
-
-
-if (mobileMenuToggle && mobileMenu) {
-
-    mobileMenuToggle.addEventListener("click", () => {
-
-        const isOpen =
-            mobileMenu.classList.toggle("active");
-
-
-        mobileMenuToggle.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
-
-    });
-
-
-    /* Close menu when a link is clicked */
-
-    const mobileLinks =
-        mobileMenu.querySelectorAll("a");
-
-
-    mobileLinks.forEach((link) => {
-
-        link.addEventListener("click", () => {
-
-            mobileMenu.classList.remove("active");
-
-            mobileMenuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-        });
-
-    });
-
-}
-
+import {
+    checkEmail,
+    checkText,
+    clearStatus,
+    setButtonLoading,
+    setFieldError,
+    showStatus,
+    validateFields,
+} from "./forms.js";
 
 
 /* =========================================================
    CONTACT FORM
+
+   Messages are sent to CONTACT_FORM_ENDPOINT (js/config.js).
+   Until that is set the form cannot deliver anything, so it
+   says so and points visitors to the phone numbers.
 ========================================================= */
 
 const contactForm =
     document.getElementById("contactForm");
 
-const formNotice =
-    document.getElementById("formNotice");
-
-
 if (contactForm) {
+    setUpContactForm();
+}
 
-    contactForm.addEventListener("submit", (event) => {
+
+function setUpContactForm() {
+
+    const submitButton =
+        contactForm.querySelector(".form-submit");
+
+    const notice =
+        document.getElementById("formNotice");
+
+    const unavailableNotice =
+        document.getElementById("formUnavailable");
+
+    const [name, email, subject, message] =
+        ["name", "email", "subject", "message"].map(
+            (id) => document.getElementById(id)
+        );
+
+
+    if (!CONTACT_FORM_ENDPOINT) {
+
+        unavailableNotice.hidden = false;
+
+        submitButton.disabled = true;
+
+        return;
+
+    }
+
+
+    [name, email, subject, message].forEach((field) => {
+        field.addEventListener("input", () => setFieldError(field, ""));
+    });
+
+
+    contactForm.addEventListener("submit", async (event) => {
 
         event.preventDefault();
 
+        if (submitButton.disabled) {
+            return;
+        }
 
-        /*
-        =====================================================
-        TEMPORARY FORM BEHAVIOUR
+        clearStatus(notice);
 
-        The form is currently frontend-only.
+        const isValid = validateFields([
+            [name, (field) =>
+                checkText(field, "Please enter your full name.")],
+            [email, checkEmail],
+            [subject, (field) =>
+                checkText(field, "Please enter a subject.")],
+            [message, (field) =>
+                checkText(field, "Please write your message.")],
+        ]);
 
-        Later, this can be connected to:
-
-        - A backend API
-        - EmailJS
-        - Formspree
-        - Your own Node.js backend
-        - Another secure email service
-
-        We will connect it properly when the organization
-        provides the official Gmail address.
-
-        =====================================================
-        */
+        if (!isValid) {
+            return;
+        }
 
 
-        formNotice.textContent =
-            "Thank you for reaching out. Your message form is ready to be connected to REWAVINA's official email.";
+        setButtonLoading(submitButton, true, "Sending…");
 
-        contactForm.reset();
+        try {
+
+            const response = await fetch(CONTACT_FORM_ENDPOINT, {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: new FormData(contactForm),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Form service replied ${response.status}`);
+            }
+
+            contactForm.reset();
+
+            showStatus(
+                notice,
+                "success",
+                "Thank you for reaching out. Your message has been sent."
+            );
+
+        } catch (error) {
+
+            console.error("Contact form could not be sent:", error);
+
+            showStatus(
+                notice,
+                "error",
+                "Your message could not be sent. Please try again, or call us on 08038045928 or 07011480620."
+            );
+
+        }
+
+        setButtonLoading(submitButton, false);
 
     });
 
 }
-
-
-
-/* =========================================================
-   CURRENT YEAR
-========================================================= */
-
-const currentYear =
-    document.getElementById("currentYear");
-
-
-if (currentYear) {
-
-    currentYear.textContent =
-        new Date().getFullYear();
-
-}   
