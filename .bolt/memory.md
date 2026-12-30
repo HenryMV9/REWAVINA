@@ -2,7 +2,8 @@
 
 ## Product intent & audience
 
-- User works across a Bolt workspace and a GitHub repository edited via VS Code; expects code to stay in sync between the two.
+- Project is "REWAVINA" — a static web app (HTML/CSS/JS with images and a build setup); source lives in GitHub repo `HenryMV9/REWAVINA` (main branch).
+- User works across the Bolt workspace and edits/pushes via VS Code; expects the two to stay in sync.
 
 ## Brand personality & voice
 
@@ -14,11 +15,12 @@
 
 ## Decisions, constraints & rationale
 
-- Bolt workspace is **not connected** to the user's GitHub repo; commits pushed from VS Code do not flow back into Bolt automatically.
-- Sync options identified: paste changed files, share a public repo URL to fetch from, or continue work in Bolt and push from that side.
+- Bolt workspace is **not connected** to GitHub; commits pushed from VS Code don't flow back automatically.
+- Established sync workflow: user shares repo URL → assistant fetches fresh copy from GitHub and compares against workspace.
+- Repo URL `https://github.com/HenryMV9/REWAVINA` is fetchable (public or accessible); workspace confirmed identical to `main` latest.
+- `node_modules` is excluded from sync comparisons (auto-installed, not source).
 
 ## Open questions & assumptions
 
-- Which GitHub repo corresponds to this project (URL unknown, visibility unknown).
-- Whether the user will adopt Bolt as the source of truth or wants a two-way sync path.
-- Nature/size of the recent VS Code commits that need to land in Bolt.
+- Repo is currently treated as source of truth when VS Code commits land; unclear if user wants a two-way sync path or will also push from Bolt.
+- Repeat syncs expected — user will signal when new VS Code pushes need pulling.
